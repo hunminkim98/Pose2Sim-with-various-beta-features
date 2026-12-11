@@ -283,7 +283,26 @@ def setup_backend_device(backend='auto', device='auto'):
     2. GPU with ROCm and ONNXRuntime backend (if ROCMExecutionProvider is available, for AMD GPUs)
     3. GPU with MPS or CoreML and ONNXRuntime backend (for macOS systems)
     4. CPU with OpenVINO backend (default fallback)
+
+    With backend='torch', the device is set up for optional PyTorch models (e.g. SAM3, Sapiens2)
+    in this order: GPU with CUDA or ROCm, then MPS, then CPU. This is independent from RTMLib,
+    which falls back to CPU on macOS with ONNXRuntime > 1.26 while PyTorch can still use MPS.
     '''
+
+    if str(backend).lower() == 'torch':
+        import torch
+        device = str(device).lower()
+        available = {'cuda': torch.cuda.is_available(), 'rocm': torch.cuda.is_available(),
+                     'mps': torch.backends.mps.is_available(), 'cpu': True}
+        if device != 'auto' and not available.get(device, False):
+            logging.warning(f"Device '{device}' is not available with PyTorch. Falling back to auto-detection.")
+            device = 'auto'
+        if device == 'auto':
+            device = 'cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu'
+        elif device == 'rocm':
+            device = 'cuda'
+        logging.info(f"Using {device} device with PyTorch backend.")
+        return 'torch', device
 
     valid_backends = [b for b in RTMLIB_SETTINGS]
     valid_devices = set().union(*(RTMLIB_SETTINGS[b] for b in valid_backends))

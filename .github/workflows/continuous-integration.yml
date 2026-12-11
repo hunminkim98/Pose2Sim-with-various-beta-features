@@ -75,6 +75,7 @@ jobs:
             json_display_without_img
             MMPose_to_OpenPose
             reproj_from_trc_calib
+            sam3_object_detection
             trc_combine
             trc_desample
             trc_mot_filter

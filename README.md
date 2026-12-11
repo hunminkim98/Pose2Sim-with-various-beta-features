@@ -1316,6 +1316,7 @@ Pose estimation parameters.
 | `det_frequency` | `4` | Run person detection only every N frames; bounding boxes are tracked in between. Higher values are faster but may miss detections. Can be as high as you want in simple uncrowded scenes, must be ≥ 1. |
 | `device` | `'auto'` | Inference device: `'auto'`, `'CPU'`, `'CUDA'`, `'MPS'`, or `'ROCM'`. |
 | `backend` | `'auto'` | Inference backend: `'auto'`, `'openvino'`, `'onnxruntime'`, or `'opencv'`. |
+| `precision` | `'float32'` | `'float32'` or `'bfloat16'`. Only used by PyTorch models (SAM3 object detection). `'bfloat16'` uses half the memory and is faster on GPUs that support it. |
 | `parallel_workers_pose` | `'auto'` | `'auto'`, an integer, or `false`. Spawns one worker per video, uses GPU if available. Requires `display_detection = false`, otherwise falls back to sequential. |
 | `display_detection` | `true` | Show real-time pose estimation overlay. Set to `false` for parallel processing. |
 | `overwrite_pose` | `false` | If `false`, skips pose estimation when results already exist. |
@@ -1674,6 +1675,9 @@ Correct 2D keypoints produced by pose estimation. Flag suspect points based on l
 
 - [face_blurring.py](https://github.com/perfanalytics/pose2sim/blob/main/Pose2Sim/Utilities/face_blurring.py)
 Blurs or masks faces on a video.
+
+- [sam3_object_detection.py](https://github.com/perfanalytics/pose2sim/blob/main/Pose2Sim/Utilities/sam3_object_detection.py)
+Draws the objects detected by SAM3 (any text prompt, eg ball or racket) on a video, to check detection quality.
     </pre>
 </details>
  
